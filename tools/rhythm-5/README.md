@@ -11,3 +11,11 @@ Version 4 (`tools/rhythm-4/`, `games/rhythm-4/`) stays. Version 5 = version 4 wi
 - The other six cars carry no stickers in the canon, so they are unchanged.
 
 Build and test as in `tools/rhythm-4/README.md` (`v5/build.py`, `t4.js`); `car_shot.js` photographs a car from any side through `window.__cam = [x, y, z]`.
+
+## 16 Dec 2026: five more cars in the kit
+
+`ruf_y` (yellow RUF), `ruf_r` (red RUF, ducktail), `suburban` (1996 Suburban, green with the gold stripe low, 96 year plate),
+`a70` (Khali Arif's maroon Supra A70, pop-ups folded, mesh wheels) and `saab` (Saab #3: the G87 body in yellow with the
+vented carbon bonnet, black wheels, the black #3 door plates). `buildZarqa(o)` takes options for the Saab; with none it draws
+Al-Zarqa as before. Games pick cars by their own lists, so the new ids change nothing in Sand Cup 3 or Road Rhythm 5.
+First used by Sand Billiards 4 in City 14 (`tools/city-14/`).

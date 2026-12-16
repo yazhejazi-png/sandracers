@@ -1,0 +1,55 @@
+<div id="hub">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div id="tint"></div>
+  <header id="hd">
+    <svg viewBox="0 0 200 170" aria-hidden="true"><defs><clipPath id="harch"><path d="M14 166V92a86 86 0 0 1 172 0v74z"/></clipPath></defs>
+      <g clip-path="url(#harch)"><rect width="200" height="170" fill="#73B2D5"/><circle cx="100" cy="92" r="40" fill="#FDBF6A"/><circle cx="100" cy="92" r="54" fill="#FDBF6A" opacity=".3"/>
+      <path d="M0 112q50-34 104-6t96-10v74H0z" fill="#D48741"/><path d="M0 132q60-22 110-6t90-12v56H0z" fill="#B4621F"/>
+      <path d="M78 170l18-52h8l18 52z" fill="#291C13"/><path d="M99.2 124h1.6l1.4 12h-4.4zM98 142h4l1.6 14h-7.2z" fill="#FDBF6A"/></g>
+      <path d="M14 166V92a86 86 0 0 1 172 0v74" fill="none" stroke="#291C13" stroke-width="7"/></svg>
+    <div>
+      <small class="kick"><span>ساند ريسرز</span> · <i>SAND RACERS</i></small>
+      <h1>مدينة ساند ريسرز</h1>
+      <h2>SAND RACERS CITY</h2>
+    </div>
+  </header>
+  <div id="low">
+    <p id="ask"><b>اختار لعبتك</b><span>Pick your game</span></p>
+    <div id="games">
+      <button class="g" data-g="cup" type="button">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#73B2D5"/><path d="M0 46q16-10 32-4t32-6v28H0z" fill="#D48741"/><path d="M22 13h20v11a10 10 0 0 1-20 0z" fill="#FDBF6A" stroke="#291C13" stroke-width="3" stroke-linejoin="round"/><path d="M22 17h-6a6 6 0 0 0 7 8M42 17h6a6 6 0 0 1-7 8" fill="none" stroke="#291C13" stroke-width="3"/><path d="M32 34v9m-8 4h16" stroke="#291C13" stroke-width="4" stroke-linecap="round"/></svg>
+        <b>كأس الرمل</b><span>Sand Cup</span>
+        <em>سباق ثري دي · ٣ حلبات<i>3D racing · 3 circuits · 8 cars</i></em>
+      </button>
+      <button class="g" data-g="rr" type="button">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1E140D"/><path d="M20 64L28 6h8l8 58z" fill="#3A2B21"/><path d="M11 64L25 6M53 64L39 6" stroke="#FDBF6A" stroke-width="2"/><circle cx="26" cy="40" r="6" fill="#73B2D5" stroke="#FBF3E6" stroke-width="2"/><circle cx="36.5" cy="23" r="5" fill="#FDBF6A" stroke="#FBF3E6" stroke-width="2"/><circle cx="35" cy="53" r="6.5" fill="#D48741" stroke="#FBF3E6" stroke-width="2"/></svg>
+        <b>إيقاع الطريق</b><span>Road Rhythm</span>
+        <em>إيقاع ثري دي · ١٨ أغنية<i>3D rhythm · 18 songs</i></em>
+      </button>
+      <button class="g" data-g="pool" type="button">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#AE512A"/><circle cx="32" cy="32" r="19" fill="#FBF3E6"/><path d="M14.4 25a19 19 0 0 1 35.2 0v14a19 19 0 0 1-35.2 0z" fill="#FDBF6A"/><circle cx="32" cy="32" r="8.5" fill="#FBF3E6"/><text x="32" y="37.4" text-anchor="middle" font-size="15.5" font-weight="800" font-family="system-ui,Arial,sans-serif" fill="#291C13">9</text><circle cx="32" cy="32" r="19" fill="none" stroke="#291C13" stroke-width="3"/></svg>
+        <b>بلياردو الرمل</b><span>Sand Billiards</span>
+        <em id="poolNote">ناين بول ثري دي بالسيارات<i>3D 9-ball with the cars</i></em>
+      </button>
+    </div>
+    <footer id="ft">
+      <span class="ver">النسخة ١٤ · بدون نت<br><i>Version 14 · offline</i></span>
+      <nav>
+        <button class="pill save" id="bSave" type="button" hidden><u>⬇</u><span><b>حمّلها للعب بدون نت</b><small>Save for offline</small></span></button>
+        <button class="pill" id="bFull" type="button"><u>⛶</u><span><b>ملء الشاشة</b><small>Fullscreen</small></span></button>
+        <button class="pill" id="bSnd" type="button"><u>♪</u><span><b>الموسيقى</b><small>Music</small></span></button>
+      </nav>
+    </footer>
+  </div>
+</div>
+<div id="veil" hidden>
+  <svg viewBox="0 0 200 170" aria-hidden="true"><defs><clipPath id="varch"><path d="M14 166V92a86 86 0 0 1 172 0v74z"/></clipPath></defs>
+    <g clip-path="url(#varch)"><rect width="200" height="170" fill="#73B2D5"/><circle cx="100" cy="92" r="40" fill="#FDBF6A"/>
+    <path d="M0 112q50-34 104-6t96-10v74H0z" fill="#D48741"/><path d="M0 132q60-22 110-6t90-12v56H0z" fill="#B4621F"/>
+    <path d="M78 170l18-52h8l18 52z" fill="#291C13"/></g>
+    <path d="M14 166V92a86 86 0 0 1 172 0v74" fill="none" stroke="#291C13" stroke-width="7"/></svg>
+  <b id="veilAr">لحظة</b><span id="veilEn">Loading</span>
+  <p id="veilTip" hidden><b id="veilTipAr"></b><span id="veilTipEn"></span></p>
+</div>
+<div id="sheet" hidden><div class="box"><b id="shAr"></b><span id="shEn"></span><ol id="shSteps"></ol><button id="shOk" type="button">تمام<small>OK</small></button></div></div>
+<div id="note"></div>
