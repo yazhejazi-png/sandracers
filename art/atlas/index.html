@@ -109,6 +109,27 @@ aside{display:flex;flex-direction:column;gap:12px;min-width:0}
 .lap{fill:none;stroke:#e03131;stroke-width:5;stroke-dasharray:14 9;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}.laplab{font-size:15px;font-weight:700;fill:#c92a2a;paint-order:stroke;stroke:#fff8ec;stroke-width:4px}.dc{cursor:pointer}
 .dc text{font-family:var(--ar);font-weight:400;paint-order:stroke;stroke:var(--halo);stroke-linejoin:round}
 .dc circle{stroke:var(--paper)}
+
+/* full-screen map, info as pop-ups (20 Dec 2026) */
+body{padding:0}
+.wrap{max-width:none;gap:0}
+header{padding:6px 12px;gap:8px;align-items:center;flex-wrap:wrap}
+.brandlogo{height:40px}
+h1{font-size:clamp(18px,3vw,24px)}
+h1 small{display:none}
+.tabs button{padding:7px 10px;font-size:13px}
+.view{display:block;position:relative}
+.mapbox{height:calc(100dvh - var(--hh,64px));min-height:360px;display:flex;align-items:center;justify-content:center;border-radius:0;border-left:0;border-right:0}
+.mapbox svg{flex:none}
+.scale{left:auto;right:10px}
+.pop{position:absolute;left:12px;right:12px;bottom:12px;max-width:440px;z-index:6}
+.pop.off{display:none}
+.pop .card{min-height:0;max-height:48dvh;overflow:auto;box-shadow:0 8px 28px rgba(0,0,0,.4);padding-right:38px}
+.pop .x{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px/1 var(--body);cursor:pointer}
+.view aside{position:fixed;top:0;right:0;bottom:0;width:min(380px,92vw);z-index:30;background:var(--bg);padding:12px;overflow:auto;transform:translateX(105%);transition:transform .25s;box-shadow:-8px 0 24px rgba(0,0,0,.3)}
+.view aside.open{transform:none}
+.ctrl .lbtn{font-size:16px}
+.notes{margin:16px}
 </style>
 
 <div class="wrap">
@@ -131,7 +152,7 @@ aside{display:flex;flex-direction:column;gap:12px;min-width:0}
     <aside>
       <div class="panel card" id="card1"></div>
       <div class="panel"><h2>Highways you named</h2><div class="list" id="L1"></div>
-        <div class="toggles"><label><input type="checkbox" id="t-ix" checked> Intersections</label><label><input type="checkbox" id="t-sp" checked> Story spots</label><label><input type="checkbox" id="t-r2" checked> Other main roads</label><label><input type="checkbox" id="t-dist" checked> Districts · أحياء</label></div>
+        <div class="toggles"><label><input type="checkbox" id="t-ix" checked> Intersections</label><label><input type="checkbox" id="t-sp" checked> Story spots</label><label><input type="checkbox" id="t-r2" checked> Other main roads</label><label><input type="checkbox" id="t-dist" checked> Districts · أحياء</label><label><input type="checkbox" id="t-lap"> Laps · لفّات</label></div>
       </div>
       <div class="panel"><h2>Major intersections, north to south</h2><div class="list" id="L2"></div></div>
       <div class="panel"><h2>Story spots in Jeddah</h2><div class="list" id="L3"></div></div>
@@ -227,7 +248,8 @@ D.roads.forEach(r=>{
   if(r.tier===2){roadEls[r.key]=[el('path',{d:r.d,class:'r2'},g2)];}
   else{el('path',{d:r.d,class:'r1c'},g1c);roadEls[r.key]=[el('path',{d:r.d,class:'r1',stroke:r.col},g1)];}
 });
-(D.laps||[]).forEach(l=>{el('path',{d:l.d,class:'lap'},m1);const t=el('text',{x:l.lx,y:l.ly,class:'laplab','text-anchor':'middle'},m1);t.textContent=l.en});
+const gLap=el('g',{style:'display:none'},m1);const lapEls=[];(D.laps||[]).forEach(l=>{const p=el('path',{d:l.d,class:'lap'},gLap);const t=el('text',{x:l.lx,y:l.ly,class:'laplab','text-anchor':'middle'},gLap);t.textContent=l.en;lapEls.push([p,t])});
+window.__lapSize=k=>lapEls.forEach(([p,t])=>{p.style.strokeWidth=(5*Math.pow(k,.6)).toFixed(2);p.style.strokeDasharray=(14*k).toFixed(1)+' '+(9*k).toFixed(1);t.style.fontSize=(15*k).toFixed(2)+'px';t.style.strokeWidth=(4*k).toFixed(2)+'px'});
 const gl2=el('g',{},m1), gl1=el('g',{},m1);
 D.roads.forEach(r=>{
   if(r.tier===3)return;
@@ -242,7 +264,7 @@ const spEls=D.spots.map(s=>{const g=el('g',{class:'sp',tabindex:0},gsp);
   const pin=el('path',{fill:spColor[s.kind]||'#D48741'},g);const t=el('text',{},g);t.textContent=s.name+(DRAMA.has(s.id)?' ★':'');
   g._pin=pin;g._t=t;g._s=s;g.addEventListener('click',()=>showSpot(s,g));return g});
 let k1=1;const keepSp=new Set(['buslot','circuit','durrat','usfan','makkah','taif','balad','mangrove']);
-function size1(k){k1=k;if(window.__distSize)window.__distSize(k);
+function size1(k){k1=k;if(window.__distSize)window.__distSize(k);if(window.__lapSize)window.__lapSize(k);
   gl1.setAttribute('font-size',(15*k).toFixed(2));gl1.setAttribute('stroke-width',(4*k).toFixed(2));
   gl2.setAttribute('font-size',(11*k).toFixed(2));gl2.setAttribute('stroke-width',(3*k).toFixed(2));
   gl2.style.display=k<0.6?'':'none';
@@ -307,6 +329,7 @@ function showDist(s,g){clearSel();highlight(['mad']);g&&g.classList.add('sel');c
 const L6=document.getElementById('L6');
 [...DS].sort((a,b)=>b.lat-a.lat).forEach(s=>{const i=DS.indexOf(s);const b=document.createElement('button');b.className='item';b.dataset.en=s.en;
   b.innerHTML=`<span class="dot" style="background:${dFill[s.side]}"></span><span class="t"><span class="ar" style="font-size:15px;color:var(--ink)">${esc(s.ar)}</span><span class="s">${esc(s.en)} · ${s.side==='R'?'right / يمينك':'left / يسارك'}</span></span>`;b.onclick=()=>showDist(s,dEls[i]);L6.appendChild(b)});
+document.getElementById('t-lap').onchange=e=>gLap.style.display=e.target.checked?'':'none';
 document.getElementById('t-dist').onchange=e=>gd.style.display=e.target.checked?'':'none';
 document.getElementById('t-ix').onchange=e=>gix.style.display=e.target.checked?'':'none';
 document.getElementById('t-sp').onchange=e=>gsp.style.display=e.target.checked?'':'none';
@@ -431,6 +454,28 @@ function tab(which){if(!ALL.includes(which))which='jeddah';
   ALL.forEach(id=>{document.getElementById('v-'+id).hidden=id!==which;document.getElementById('tab-'+id).setAttribute('aria-selected',id===which)});
   pzs[which].apply();try{history.replaceState(null,'','#'+which)}catch(e){}}
 ALL.forEach(id=>document.getElementById('tab-'+id).onclick=()=>tab(id));
+/* ---------- full-screen layout wiring ---------- */
+(function(){
+const header=document.querySelector('header');
+const hh=()=>document.documentElement.style.setProperty('--hh',header.offsetHeight+'px');
+new ResizeObserver(hh).observe(header);hh();
+document.querySelectorAll('.view').forEach(sec=>{
+  const box=sec.querySelector('.mapbox'),svg=box.querySelector('svg'),aside=sec.querySelector('aside'),card=sec.querySelector('.card');
+  const vb=svg.getAttribute('viewBox').split(' ').map(Number),W=vb[2],H=vb[3];
+  const fit=()=>{const bw=box.clientWidth,bh=box.clientHeight;if(!bw||!bh)return;const k=Math.min(bw/W,bh/H);svg.style.width=(W*k)+'px';svg.style.height=(H*k)+'px'};
+  new ResizeObserver(fit).observe(box);
+  const pop=document.createElement('div');pop.className='pop off';const x=document.createElement('button');x.className='x';x.textContent='✕';x.setAttribute('aria-label','Close');
+  pop.appendChild(card);pop.appendChild(x);box.appendChild(pop);
+  const upd=()=>pop.classList.toggle('off',!card.querySelector('a,.chip'));
+  new MutationObserver(upd).observe(card,{childList:true,subtree:true});upd();
+  x.onclick=()=>pop.classList.add('off');
+  const b=document.createElement('button');b.className='btn lbtn';b.textContent='☰';b.setAttribute('aria-label','Lists');box.querySelector('.ctrl').appendChild(b);
+  b.onclick=e=>{e.stopPropagation();aside.classList.toggle('open')};
+  box.addEventListener('pointerdown',()=>aside.classList.remove('open'));
+  aside.addEventListener('click',e=>{if(e.target.closest('.item'))aside.classList.remove('open')});
+});
+})();
+
 if(location.hash.length>1)tab(location.hash.slice(1));
 })();
 </script>
