@@ -62,7 +62,7 @@ html[dir="rtl"] .old-row b{font-family:"Lalezar",var(--display);font-weight:400}
 .old-row .chips a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border:2px solid var(--frame);border-radius:999px;background:var(--bg);color:var(--fg);text-decoration:none;font-weight:700;font-size:.92rem}
 footer{border-top:1px solid var(--line);margin-top:24px}
 footer .in{padding-block:22px 34px;color:var(--muted);font-size:.9rem}
-.cityhero{display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:28px 26px;border-radius:24px;background:linear-gradient(135deg,#0E1430,#2A2F6B 60%,#7A3E86);color:#fff;text-decoration:none;border:3px solid rgba(255,255,255,.35);box-shadow:0 10px 34px rgba(20,20,60,.35)}.cityver{font-weight:700;font-size:14px;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:999px}.citytitle{font-size:clamp(30px,6vw,48px);line-height:1.2}.citytext{font-size:clamp(16px,2.6vw,20px);line-height:1.7;max-width:62ch;opacity:.95}.citygo{margin-top:6px;background:#43C463;color:#0B2A14;font-weight:700;font-size:20px;padding:14px 28px;border-radius:999px}.cityhero:hover .citygo{filter:brightness(1.08)}
+.cityhero{display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:28px 26px;border-radius:24px;background:linear-gradient(135deg,#0E1430,#2A2F6B 60%,#7A3E86);color:#fff;text-decoration:none;border:3px solid rgba(255,255,255,.35);box-shadow:0 10px 34px rgba(20,20,60,.35)}.cityver{font-weight:700;font-size:14px;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:999px}.citytitle{font-size:clamp(30px,6vw,48px);line-height:1.2}.citytext{font-size:clamp(16px,2.6vw,20px);line-height:1.7;max-width:62ch;opacity:.95}.citygo{margin-top:6px;background:#43C463;color:#0B2A14;font-weight:700;font-size:20px;padding:14px 28px;border-radius:999px}.cityhero:hover .citygo{filter:brightness(1.08)}.cities{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}.cityold{background:linear-gradient(135deg,#2B1D12,#5A3A22 60%,#9A6A3A)}
 </style>
 <link rel="stylesheet" href="/theme/skins.css">
 <link rel="stylesheet" href="/theme/picker.css">
@@ -90,15 +90,19 @@ footer .in{padding-block:22px 34px;color:var(--muted);font-size:.9rem}
   <p data-en="Play on your phone or your computer. Every game opens full screen. Arabic only for now.">العب على جوالك أو على الكمبيوتر. كل لعبة تفتح بشاشة كاملة.</p>
 </div></section>
 <main>
-<section class="sec" id="city"><div class="in"><a class="cityhero" href="/games/city-3d/">
-<span class="cityver" data-en="Version 19">النسخة 19</span>
-<b class="citytitle" data-en="Sand Racers City 3D">مدينة ساند ريسرز 3D</b>
-<span class="citytext" data-en="Start here. This one game holds all the games below: drive the Zarqa through a 3D city, find the glowing gates, and drive into one to play that game. When you exit a game, you come back to the same gate in the city.">ابدأ من هنا. هذي لعبة وحدة فيها كل الألعاب اللي تحتها: سوق الزرقا في مدينة 3D، دوّر على الأنوار الكبيرة، وادخل في أي نور وتلعب اللعبة. وإذا طلعت من اللعبة ترجع لنفس النور في المدينة.</span>
-<span class="citygo" data-en="Enter the city">ادخل المدينة ◀</span></a></div></section>
+<section class="sec" id="city"><div class="in"><div class="cities"><a class="cityhero citynew" href="/games/city-14/">
+<span class="cityver" data-en="Sand Racers · Version 14">ساند ريسرز · النسخة 14</span>
+<b class="citytitle" data-en="The New City">المدينة الجديدة</b>
+<span class="citytext" data-en="Start here. The new 3D world with one gate for the three new games: Sand Cup, Road Rhythm and Sand Billiards, every car with its own model and stickers.">ابدأ من هنا. العالم الثري دي الجديد، فيه بوابة وحدة للثلاث ألعاب الجديدة: كأس الرمل وإيقاع الطريق وبلياردو الرمل، وكل سيارة بموديلها وستيكراتها.</span>
+<span class="citygo" data-en="Enter the new city">ادخل المدينة الجديدة ◀</span></a>
+<a class="cityhero cityold" href="/games/city-3d/">
+<span class="cityver" data-en="Sand Racers · Version 19">ساند ريسرز · النسخة 19</span>
+<b class="citytitle" data-en="The Old City">المدينة القديمة</b>
+<span class="citytext" data-en="The first city. This one game holds all the games below: drive the Zarqa through a 3D city, find the glowing gates, and drive into one to play that game. When you exit a game, you come back to the same gate in the city.">أول مدينة. هذي لعبة وحدة فيها كل الألعاب اللي تحتها: سوق الزرقا في مدينة 3D، دوّر على الأنوار الكبيرة، وادخل في أي نور وتلعب اللعبة. وإذا طلعت من اللعبة ترجع لنفس النور في المدينة.</span>
+<span class="citygo" data-en="Enter the old city">ادخل المدينة القديمة ◀</span></a></div></div></section>
 <section class="sec" id="new"><div class="in"><h2 data-en="New: the latest games">الجديد · آخر الألعاب</h2>
 <p class="sub" data-en="The newest versions. Each one opens with a short playable lesson, then all the options.">آخر النسخ. كل لعبة تبدأ بدرس قصير تلعبه، وبعدين كل الخيارات.</p>
 <div class="go">
-<a href="/games/city-14/"><i class="ic st st-flag" aria-hidden="true"></i><i class="ver" data-en="Version 14">النسخة 14</i><b data-en="Sand Racers City">مدينة ساند ريسرز</b><span data-en="One gate for the three new games: Sand Cup, Road Rhythm and Sand Billiards, in the same 3D world.">بوابة وحدة للثلاث ألعاب الجديدة: كأس الرمل وإيقاع الطريق وبلياردو الرمل، في نفس العالم الثري دي.</span></a>
 <a href="/games/sand-cup-3/"><i class="ic st st-flag" aria-hidden="true"></i><i class="ver" data-en="Version 3">النسخة 3</i><b data-en="Sand Cup">كأس الرمل</b><span data-en="An indie racer: three circuits each with a fork, eight cars with Tamn, a cup, quick race and time trial with a ghost. Drift fills the nitro.">سباق إندي: ٣ حلبات كل وحدة فيها تحويلة، ٨ سيارات معاها تمن، كأس وسباق سريع وتايم أتاك مع شبح. التفحيط يعبّي النيترو.</span></a>
 <a href="/games/rhythm-5/"><i class="ic st st-fire" aria-hidden="true"></i><i class="ver" data-en="Version 5">النسخة 5</i><b data-en="Road Rhythm">إيقاع الطريق</b><span data-en="A music game on a 3D road: hit the notes with our own songs, eight cars with their real stickers.">لعبة إيقاع على طريق ثري دي: اضرب النوتات على أغانينا، و٨ سيارات بستيكراتها الحقيقية.</span></a>
 <a href="/games/billiards-4/"><i class="ic st st-wheel" aria-hidden="true"></i><i class="ver" data-en="Version 4">النسخة 4</i><b data-en="Sand Billiards">بلياردو الرمل</b><span data-en="9-ball in 3D where the balls are cars, now every car with its own model. Play the computer on three levels, or a friend.">بلياردو ٩ كور بالثري دي، والكور سيارات، ودحين كل سيارة بموديلها الخاص. العب ضد الكمبيوتر بثلاث مستويات، أو مع صاحبك.</span></a>
