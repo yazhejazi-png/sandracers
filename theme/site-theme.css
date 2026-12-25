@@ -48,3 +48,6 @@ html[data-skin="redblue"] .st{background-image:url(/img/stickers/skins/redblue.w
 html[data-skin="blacksky"] .st{background-image:url(/img/stickers/skins/blacksky.webp)}
 html[data-skin="blueblue"] .st{background-image:url(/img/stickers/skins/blueblue.webp)}
 /* STICKERS:END */
+
+/* 8. the two floating buttons (theme picker, add time) sit over the bottom corners: leave room under the footer so they never cover its icons on a phone */
+@media (max-width:700px){body{padding-bottom:84px}}
