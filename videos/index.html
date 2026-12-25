@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script src="/theme/head.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>الفيديوهات · Sand Racers Videos</title>
+<meta name="description" content="فيديوهات ساند ريسرز، شوفها هنا. Sand Racers videos, watch them here.">
+<style>
+:root{--sky:#73B2D5;--sun:#FDBF6A;--dune:#D48741;--road:#291C13;--bg:#FBF3E6;--panel:#FFFAF2;--line:#E6D0AE;--fg:#291C13;--muted:#6E5644;--accent:#B4621F}
+@media (prefers-color-scheme:dark){:root{--bg:#1E140D;--panel:#291C13;--line:#4A3524;--fg:#F8EBD6;--muted:#C9B293;--accent:#FDBF6A}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Tajawal,system-ui,sans-serif}
+.in{max-width:1040px;margin:0 auto;padding:0 16px}
+header.hero{background:linear-gradient(180deg,var(--sky),var(--sun) 70%,var(--dune));color:var(--road);padding:28px 0 56px;border-radius:0 0 50% 50%/0 0 36px 36px}
+.hero a{color:var(--road);font-weight:700;text-decoration:none}
+h1{margin:12px 0 4px;font:400 2.2rem Lalezar,Tajawal,sans-serif}.sub{margin:0;opacity:.85}
+h2{font:400 1.5rem Lalezar,Tajawal,sans-serif;margin:34px 0 10px}h2 small{font:500 .9rem Tajawal;color:var(--muted);margin-inline-start:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{all:unset;cursor:pointer;display:block;background:var(--panel);border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.card:focus-visible{outline:3px solid var(--sky)}
+.th{aspect-ratio:16/10;background:linear-gradient(135deg,var(--sky),var(--sun));position:relative;display:grid;place-items:center}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pl{position:relative;width:46px;height:46px;border-radius:50%;background:rgba(41,28,19,.75);display:grid;place-items:center}
+.pl:after{content:"";border-inline-start:14px solid #FDBF6A;border-block:9px solid transparent;margin-inline-start:-4px;transform:scaleX(-1)}
+.t{padding:10px 12px}.t b{display:block}.t span{color:var(--muted);font-size:.85rem;direction:ltr;display:block;text-align:start}
+dialog{border:0;border-radius:16px;padding:0;width:min(94vw,820px);background:var(--panel);color:var(--fg)}dialog::backdrop{background:rgba(20,12,6,.75)}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px}.bar button{background:none;border:2px solid var(--line);border-radius:999px;color:var(--fg);padding:2px 12px;font:inherit;cursor:pointer}
+.fr{aspect-ratio:16/10;width:100%;border:0;background:#000}
+.note{color:var(--muted);font-size:.85rem;margin:30px 0 40px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700&display=swap">
+</head>
+<body>
+<header class="hero"><div class="in"><a href="/">← ساند ريسرز · Sand Racers</a><h1>الفيديوهات</h1><p class="sub">Videos · اضغط على أي فيديو وشوفه هنا · Tap a video to watch it here</p></div></header>
+<main class="in" id="m"></main>
+<dialog id="dlg"><div class="bar"><b id="dt"></b><button id="x" type="button">إغلاق · Close</button></div><iframe class="fr" id="fr" allow="autoplay;fullscreen" allowfullscreen title="video"></iframe></dialog>
+<script>
+var D=[{"ar": "الباحة", "en": "Al-Baha", "v": [{"id": "1dMt2OrARoiS68LdUf6GvQJU3SGNbJlqN", "ar": "الحلقة ٤: ثمان درجات", "en": "Episode 4: Eight Degrees", "mb": 13.4}, {"id": "1ulWicBhMv0ZLEGZDyMyRyw3j0H4bLDm6", "ar": "الحلقة ٥: رحلة التصوير", "en": "Episode 5: The Photo Run", "mb": 14.8}, {"id": "1uV9hegrDOD_2VxWHiKtwR6JFkBDiK8rg", "ar": "الحلقة ٦: الليلة اللي ما نام فيها أحد", "en": "Episode 6: The Night Nobody Slept", "mb": 6.8}, {"id": "11YQC7DuXOM3p_wmZ9cX104Gk-B6xh_s4", "ar": "الحلقة ٧: طريق الرجعة", "en": "Episode 7: The Way Back", "mb": 13.2}, {"id": "1yggvst4aAryxWFgded9Y6AWZAGikTX7I", "ar": "الحلقة ٣: الجمرة", "en": "Episode 3: The Embers", "mb": 14.6}]}, {"ar": "لفّة تمن", "en": "Tamn Laps", "v": [{"id": "14G9uKWSFXaUoybI91ELzcKp6Hg7pgHTY", "ar": "لفّة تمن 1", "en": "Tamn Lap 1", "mb": 2.9}, {"id": "1zsnkGXfa0LaNyf5c7k60OK5nK317EZZ6", "ar": "لفّة تمن 2", "en": "Tamn Lap 2", "mb": 2.9}, {"id": "1dx7BYfuZ2MkQAe8ZtJ9bHkeDiqySkNE8", "ar": "لفّة تمن 3", "en": "Tamn Lap 3", "mb": 3.0}, {"id": "1ADE_sDfLBF-qbX5_oseeySNvFfwJ_YCU", "ar": "لفّة تمن 4", "en": "Tamn Lap 4", "mb": 2.7}, {"id": "1OgHmsGOHywBiadE9BU_G4l1EjGa1yN8l", "ar": "لفّة تمن 5", "en": "Tamn Lap 5", "mb": 3.0}, {"id": "1w1bEh8-5duqKiphO9aczbml3rPK3p031", "ar": "لفّة تمن 6", "en": "Tamn Lap 6", "mb": 2.9}]}, {"ar": "سلطان حمدي", "en": "Sultan Hamdi", "v": [{"id": "1NFlX94r6HTJaJ8wuNAKeF-w4E8_Op_oe", "ar": "ريل سلطان (كوميك)", "en": "Sultan Comic Reel", "mb": 2.2}, {"id": "11HUC6o09_HTNu2QkbJo2-vkyN9R4EZdb", "ar": "ريل M2 ١", "en": "M2 Reel 1", "mb": 2.9}, {"id": "1F5uPOZstvKieqseblwHGgovPpTh0BluW", "ar": "ريل M2 ٢", "en": "M2 Reel 2", "mb": 2.9}, {"id": "1cTR-I0hBSvSEFu9abPPH9W1grCdcj1RG", "ar": "ريل M2 ٣", "en": "M2 Reel 3", "mb": 3.0}]}];
+var m=document.getElementById('m'),dlg=document.getElementById('dlg'),fr=document.getElementById('fr');
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+D.forEach(function(g){
+  var h=el('h2','',g.ar);h.appendChild(el('small','',g.en));m.appendChild(h);
+  var gr=el('div','grid');
+  g.v.forEach(function(v){
+    var b=el('button','card');b.type='button';
+    var th=el('div','th'),im=new Image();im.loading='lazy';im.alt='';
+    im.src='https://drive.google.com/thumbnail?id='+v.id+'&sz=w480';im.onerror=function(){im.remove()};
+    th.appendChild(im);th.appendChild(el('div','pl'));b.appendChild(th);
+    var t=el('div','t');t.appendChild(el('b','',v.ar));t.appendChild(el('span','',v.en));b.appendChild(t);
+    b.addEventListener('click',function(){document.getElementById('dt').textContent=v.ar+' · '+v.en;
+      fr.src='https://drive.google.com/file/d/'+v.id+'/preview';var pl=document.getElementById('pl');if(pl)pl.href='https://drive.google.com/file/d/'+v.id+'/view';dlg.showModal()});
+    gr.appendChild(b)});
+  m.appendChild(gr)});
+function close(){fr.src='about:blank';if(dlg.open)dlg.close()}
+document.getElementById('x').addEventListener('click',close);dlg.addEventListener('close',function(){fr.src='about:blank'});
+</script>
+<p class="in note">المشاهدة هنا فقط، وزر التحميل مقفول. · Watch-only here; the download button is turned off.</p>
+<script src="/theme/footer.js" defer></script>
+</body></html>
