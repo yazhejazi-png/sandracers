@@ -41,7 +41,7 @@ a{color:var(--accent)}
 .bar nav a{color:var(--muted);text-decoration:none;white-space:nowrap}
 .bar nav a[aria-current]{color:var(--fg);border-bottom:2px solid var(--dune)}
 @media (max-width:420px){.bar nav{gap:10px;font-size:.8rem}.brand b{display:none}}
-.hero{background:linear-gradient(180deg,var(--sky) 0 62%,var(--sun) 62% 63%,var(--dune) 63%);padding:40px 0 34px;color:var(--road)}
+.hero{background:linear-gradient(180deg,var(--sky) 0 calc(100% - 18px),var(--sun) calc(100% - 18px) calc(100% - 17px),var(--dune) calc(100% - 17px));padding:40px 0 46px;color:var(--road)}
 .hero h1{font-size:clamp(2rem,7vw,3.4rem)}
 .hero p{margin-top:8px;max-width:48ch;font-weight:500}
 .sec{padding:30px 0 8px}
@@ -74,6 +74,7 @@ footer .in{padding-block:22px 34px;color:var(--muted);font-size:.9rem}
 <link rel="stylesheet" href="/theme/skins.css">
 <link rel="stylesheet" href="/theme/picker.css">
 <link rel="stylesheet" href="/theme/site-theme.css">
+<script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"482069aa5d2cd8ca6c61b26046ab27a8"})});</script>
 </head>
 <body>
 <header class="bar">

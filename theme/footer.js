@@ -16,7 +16,7 @@
   var ACCOUNTS = [
     { id: 'instagram', href: 'https://www.instagram.com/sand_racers/', ar: 'إنستقرام', en: 'Instagram', handle: '@sand_racers' },
     { id: 'tiktok', href: 'https://www.tiktok.com/@sand_racers', ar: 'تيك توك', en: 'TikTok', handle: '@sand_racers' },
-    { id: 'youtube', href: 'https://www.youtube.com/@Sand_Racer', ar: 'يوتيوب', en: 'YouTube', handle: '@Sand_Racer' }
+    { id: 'youtube', href: 'https://www.youtube.com/@Sand_Racers', ar: 'يوتيوب', en: 'YouTube', handle: '@Sand_Racers' }
   ];
 
   /* the platform marks, one colour (the page's text colour), drawn on a 24 x 24 grid */
