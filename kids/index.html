@@ -56,6 +56,11 @@ html[dir="rtl"] .go a b{font-family:"Lalezar",var(--display);font-weight:400}
 .eps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;padding-block:6px 14px}
 .ep{background:var(--panel);border:3px solid var(--frame);border-radius:14px;padding:12px}
 .ep video{width:100%;border-radius:8px;background:#000;aspect-ratio:16/9;display:block}
+.ep .pv{position:relative;border-radius:8px;overflow:hidden}
+.ep .pv button{position:absolute;inset:0;width:100%;border:0;background:linear-gradient(180deg,transparent 55%,rgba(41,28,19,.35));cursor:pointer;display:grid;place-items:center;padding:0}
+.ep .pv button span{width:64px;height:64px;border-radius:50%;background:var(--sun);border:3px solid var(--road);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.ep .pv button span::before{content:"";margin-inline-start:-4px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent var(--road)}
+.ep .pv button:focus-visible{outline:3px solid var(--ring,var(--sun));outline-offset:-3px}
 .ep h3{margin:10px 0 2px;font-size:1.25rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .ep p{margin:0;color:var(--muted)}
 .ep i.ver{font-style:normal;font-weight:700;font-size:.8rem;color:var(--on-chip,var(--road));background:var(--sun);border-radius:999px;padding:1px 10px}
@@ -137,6 +142,17 @@ footer .in{padding-block:22px 34px;color:var(--muted);font-size:.9rem}
     location.reload();
   });
 })();
+</script>
+<script>
+/* poster first: no player bar over the picture until the child presses play; then the normal controls appear */
+document.querySelectorAll('.ep video').forEach(function(v){
+  v.removeAttribute('controls');
+  var w=document.createElement('div');w.className='pv';v.parentNode.insertBefore(w,v);w.appendChild(v);
+  var b=document.createElement('button');b.type='button';
+  var en=document.documentElement.lang==='en';
+  b.setAttribute('aria-label',en?'Play':'شغّل');b.innerHTML='<span></span>';w.appendChild(b);
+  b.addEventListener('click',function(){v.setAttribute('controls','');b.remove();v.play();});
+});
 </script>
 <script src="/theme/picker.js" defer></script>
 <script src="/theme/footer.js" defer></script>
