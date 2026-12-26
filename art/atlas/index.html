@@ -138,6 +138,14 @@ h1 small{display:none}
 .rsn{text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rsb{display:flex;overflow:hidden;white-space:nowrap;transition:width 1.1s ease-out;height:14px}
 .mapbox .rsb svg{flex:none;width:22px;height:12px;margin-right:1px;cursor:default}.rsrow b{text-align:left}
 .rsdots{animation:rsd 1.2s linear infinite}@keyframes rsd{to{stroke-dashoffset:-20}}
+.lt{position:absolute;left:10px;right:10px;bottom:10px;z-index:7;pointer-events:none;color:#FFF3E2;max-width:520px}.lt.off{display:none}
+.ltcard{background:rgba(59,42,29,.94);border:1px solid #F6C9A0;border-radius:12px;padding:10px 12px;margin-top:8px}
+.ltcnt{display:inline-block;background:#C2562A;color:#FFF3E2;border-radius:999px;padding:1px 10px;font:700 13px var(--display);letter-spacing:.06em}
+.ltn{font:700 20px/1.3 var(--display);}.ltn{margin-top:4px}.ltn small{display:block;font:600 12px var(--body);opacity:.85;letter-spacing:.04em}
+.ltf{font:500 15px/1.45 var(--body);margin-top:4px}.ltf small{display:block;font-size:12px;opacity:.85}
+.ltc{display:inline-block;margin-top:5px;border-radius:999px;padding:0 9px;font:700 11px var(--body);color:#fff}
+.ltring{fill:none;stroke:#F6C9A0;stroke-width:3;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 5px #C2562A)}
+.ltpulse{fill:none;stroke:#C2562A;stroke-width:3;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;animation:ltp 1.4s ease-out infinite}@keyframes ltp{from{transform:scale(1);opacity:1}to{transform:scale(2.6);opacity:0}}
 .pop.off{display:none}
 .pop .card{min-height:0;max-height:48dvh;overflow:auto;box-shadow:0 8px 28px rgba(0,0,0,.4);padding-right:38px}
 .pop .x{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px/1 var(--body);cursor:pointer}
@@ -391,6 +399,49 @@ async function play(){const id=++run;btn.textContent='■';clearSel();pz1.zoom(0
   highlight(roads.map(r=>r.key));dots.style.display='none';
   box.insertAdjacentHTML('beforeend',`<div class="rsq" dir="rtl">أي خط منهم تمرّ عليه كل يوم؟ اكتبه بالتعليقات</div>`);
   await sleep(5000,id)&&stop();}
+btn.onclick=e=>{e.stopPropagation();run&&!box.classList.contains('off')?stop():play()};
+m1.addEventListener('pointerdown',()=>{if(!box.classList.contains('off'))stop()});
+})();
+/* ---------- lights tour: King's Road, south to north (26 Dec 2026, preview) ---------- */
+(function(){
+const mb=document.getElementById('mb1');
+const T=[
+['tahliya','آخر إشارة في مشوار المدرسة. هناك كانت مدرستي.','The last light of the school run. My school was there.','sure'],
+['khalidiya','«الإشارة الناقصة على طريق الملك»: هذي هي.','"The missing light on King\'s Road": this is it. Position approximate.','approx'],
+['sari','من الإشارات القديمة، من إشارة لإشارة.','One of the old lights, light to light.','sure'],
+['sawari','الصواري… دحين فيه مول.','Al-Sawari… there is a mall there now. Street name not known.','approx'],
+['naif','كنا نحب الإشارة دي. من ٢٠٠١ إلى ٢٠٠٣.','We loved this light. 2001 to 2003.','sure'],
+['hira','أول وقفة: مدرسة خواتي، جنب إشارة حراء.','First stop: my sisters\' school, by the Hira light.','sure'],
+['redseamall','ما فيه إشارة هنا. جنب الطريق: دراق، وكارتينق للأطفال قدّام رد سي مول.','No light here. By the road: a drag strip, and kids\' karting in front of Red Sea Mall.','sure'],
+['globe','أحلى دوار في جدة. افتُتح ١٩٨٢، وقطره ٩٤ م.','The best roundabout in Jeddah. Opened 1982, 94 m across (Okaz).','sure'],
+['karound','بعد الكرة الأرضية: الدوار اللي فيه النوافير.','After the Globe: the roundabout with the fountains.','sure']
+].map(t=>Object.assign({},D.spots.find(x=>x.id===t[0]),{ar2:t[1],en2:t[2],cf:t[3]}));
+const CF={sure:['#5E8C3A','من ذاكرتي · from my memory'],approx:['#D9A441','تقريبي · approximate']};
+const box=document.createElement('div');box.className='lt off';mb.appendChild(box);
+const g=el('g',{style:'pointer-events:none'},m1);
+const trail=el('path',{d:'',fill:'none',stroke:'#FFF3E2','stroke-width':3,'stroke-dasharray':'1 9','stroke-linecap':'round','vector-effect':'non-scaling-stroke'},g);
+const ring=el('circle',{r:9,class:'ltring',style:'display:none'},g),pulse=el('circle',{r:9,class:'ltpulse',style:'display:none'},g);
+const btn=document.createElement('button');btn.className='btn';btn.textContent='🚦';btn.setAttribute('aria-label','جولة الإشارات · Lights tour');btn.title='جولة الإشارات · Lights tour';mb.querySelector('.ctrl').appendChild(btn);
+let run=0,cur=null;const sleep=(ms,id)=>new Promise(r=>setTimeout(()=>r(run===id),ms));
+const num=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+function stop(){run++;box.classList.add('off');ring.style.display=pulse.style.display='none';trail.setAttribute('d','');btn.textContent='🚦';cur=null}
+function fly(x,y,w,id){return new Promise(res=>{const a=cur||{x:D.W/2,y:D.H/2,w:D.W},t0=performance.now(),dur=1300,e=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  (function f(now){if(run!==id)return res(false);const t=Math.min(1,(now-t0)/dur),k=e(t);pz1.focus(a.x+(x-a.x)*k,a.y+(y-a.y)*k,a.w+(w-a.w)*k);if(t<1)requestAnimationFrame(f);else{cur={x,y,w};res(true)}})(t0)})}
+async function play(){const id=++run;btn.textContent='■';clearSel();highlight(null);pz1.zoom(0);cur=null;
+  box.classList.remove('off');box.innerHTML=`<div class="rssign"><span class="rsarr">↑</span><span dir="rtl">إشارات طريق الملك، من الجنوب للشمال</span><small>King's Road lights, south to north</small></div>`;
+  if(!await sleep(3000,id))return;
+  let d='';
+  for(let i=0;i<T.length;i++){const s=T[i];
+    if(!await fly(s.x,s.y,D.W*0.17,id))return;
+    d+=(i?' L':'M')+s.x+' '+s.y;trail.setAttribute('d',d);
+    for(const c of [ring,pulse]){c.setAttribute('cx',s.x);c.setAttribute('cy',s.y);c.style.display=''}
+    const c=CF[s.cf];
+    box.innerHTML=`<div class="ltcard" dir="rtl"><span class="ltcnt">${num(String(i+1).padStart(2,'0'))} من ${num(T.length)}</span><div class="ltn">${esc(s.ar)}<small dir="ltr">${esc(s.name)}</small></div><div class="ltf">${esc(s.ar2)}<small dir="ltr">${esc(s.en2)}</small></div><span class="ltc" style="background:${c[0]}">${c[1]}</span></div>`;
+    if(!await sleep(4300,id))return;}
+  ring.style.display=pulse.style.display='none';
+  box.innerHTML=`<div class="rsq" dir="rtl">أي إشارة ناقصة على طريق الملك؟ اكتبها بالتعليقات<small style="display:block;font:500 12px var(--body)">Which light on King's Road is missing? Tell us in the comments.</small></div>`;
+  await fly(D.W/2,D.H/2,D.W,id);
+  await sleep(4500,id)&&stop();}
 btn.onclick=e=>{e.stopPropagation();run&&!box.classList.contains('off')?stop():play()};
 m1.addEventListener('pointerdown',()=>{if(!box.classList.contains('off'))stop()});
 })();
