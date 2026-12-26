@@ -380,13 +380,13 @@ function stop(){run++;box.classList.add('off');dots.style.display='none';highlig
 async function play(){const id=++run;btn.textContent='■';clearSel();pz1.zoom(0);
   box.classList.remove('off');box.innerHTML=`<div class="rssign"><span class="rsarr">↑</span><span dir="rtl">خطوط جدة الكبيرة</span><small>Jeddah's big highways</small></div>`;
   highlight(roads.map(r=>r.key));if(!await sleep(3200,id))return;
-  box.innerHTML=`<div class="rshead" dir="rtl">كم طولها على خريطتنا؟<small>km on our map · كل سيارة ≈ ١٠ كم</small></div><div class="rschart"></div>`;
+  box.innerHTML=`<div class="rshead" dir="rtl">الجزء اللي على خريطة جدة من كل خط<small>km of each road drawn on our Jeddah map, not the full road · كل سيارة ≈ ١٠ كم</small></div><div class="rschart"></div>`;
   const ch=box.querySelector('.rschart');highlight([]);
   for(const r of roads){highlight([r.key]);ch.insertAdjacentHTML('beforeend',row(r));const b=ch.lastElementChild.querySelector('.rsb');
     requestAnimationFrame(()=>{b.style.width=(r.km/maxKm*100)+'%'});if(!await sleep(1700,id))return;}
   const top=roads[roads.length-1];highlight([top.key]);
   dots.setAttribute('d',D.roads.find(x=>x.key===top.key).d);dots.style.display='';
-  box.insertAdjacentHTML('beforeend',`<div class="rsfoot" dir="rtl">الأطول: ${esc(top.ar)} · ${top.km} كم<small>الأرقام: طول الخطوط على خريطتنا، مو قياس رسمي · measured on our map, not official</small></div>`);
+  box.insertAdjacentHTML('beforeend',`<div class="rsfoot" dir="rtl">الأطول على خريطة جدة: ${esc(top.ar)} · ${top.km} كم<small>هذا الجزء المرسوم بس، والخط الحقيقي أطول بكثير · only the drawn part; the real road is much longer. الأرقام مجموع الخطوط المرسومة (قد يشمل الاتجاهين) وليست قياساً رسمياً · sum of drawn lines (may include both directions), not an official measure</small></div>`);
   if(!await sleep(4200,id))return;
   highlight(roads.map(r=>r.key));dots.style.display='none';
   box.insertAdjacentHTML('beforeend',`<div class="rsq" dir="rtl">أي خط منهم تمرّ عليه كل يوم؟ اكتبه بالتعليقات</div>`);
