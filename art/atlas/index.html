@@ -369,7 +369,7 @@ driveBtn.onclick=e=>{e.stopPropagation();if(driving){stopDrive(false);return}
 m1.addEventListener('pointerdown',()=>{if(driving)stopDrive(false)});
 /* ---------- road story: Jeddah's big highways (26 Dec 2026, preview) ---------- */
 (function(){
-const mb=document.getElementById('mb1'),roads=D.roads.filter(r=>r.tier===1&&r.km).sort((a,b)=>a.km-b.km),maxKm=Math.max(...roads.map(r=>r.km));
+const mb=document.getElementById('mb1'),OD={ksal:39,jm:60,mm:76},roads=D.roads.filter(r=>OD[r.key]).map(r=>Object.assign({},r,{km:OD[r.key]})).sort((a,b)=>a.km-b.km),maxKm=Math.max(...roads.map(r=>r.km));
 const box=document.createElement('div');box.className='rs off';mb.appendChild(box);
 const CAR='<svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true"><rect x="1" y="3" width="20" height="7" rx="3" fill="#C2562A"/><rect x="6" y="1" width="9" height="5" rx="2" fill="#F6C9A0"/><circle cx="6" cy="10" r="2" fill="#3B2A1D"/><circle cx="16" cy="10" r="2" fill="#3B2A1D"/></svg>';
 const dots=el('path',{d:'',fill:'none',stroke:'#FFF3E2','stroke-width':3,'stroke-dasharray':'1 9','stroke-linecap':'round','vector-effect':'non-scaling-stroke',class:'rsdots',style:'display:none;pointer-events:none'},m1);
@@ -378,15 +378,15 @@ let run=0;const sleep=(ms,id)=>new Promise(r=>setTimeout(()=>r(run===id),ms));
 const row=r=>`<div class="rsrow" data-k="${r.key}"><span class="rsn" dir="rtl">${esc(r.ar||r.en)}</span><span class="rsb" style="width:0">${CAR.repeat(Math.max(1,Math.round(r.km/10)))}</span><b>${r.km}</b></div>`;
 function stop(){run++;box.classList.add('off');dots.style.display='none';highlight(null);btn.textContent='🛣'}
 async function play(){const id=++run;btn.textContent='■';clearSel();pz1.zoom(0);
-  box.classList.remove('off');box.innerHTML=`<div class="rssign"><span class="rsarr">↑</span><span dir="rtl">خطوط جدة الكبيرة</span><small>Jeddah's big highways</small></div>`;
+  box.classList.remove('off');box.innerHTML=`<div class="rssign"><span class="rsarr">↑</span><span dir="rtl">ثلاثة خطوط كبيرة تطلع من جدة</span><small>Three big highways out of Jeddah</small></div>`;
   highlight(roads.map(r=>r.key));if(!await sleep(3200,id))return;
-  box.innerHTML=`<div class="rshead" dir="rtl">الجزء اللي على خريطة جدة من كل خط<small>km of each road drawn on our Jeddah map, not the full road · كل سيارة ≈ ١٠ كم</small></div><div class="rschart"></div>`;
+  box.innerHTML=`<div class="rshead" dir="rtl">كم من كل خط على خريطة جدة؟<small>one direction, only the part on our Jeddah map, not the full road · كل سيارة ≈ ١٠ كم</small></div><div class="rschart"></div>`;
   const ch=box.querySelector('.rschart');highlight([]);
   for(const r of roads){highlight([r.key]);ch.insertAdjacentHTML('beforeend',row(r));const b=ch.lastElementChild.querySelector('.rsb');
     requestAnimationFrame(()=>{b.style.width=(r.km/maxKm*100)+'%'});if(!await sleep(1700,id))return;}
   const top=roads[roads.length-1];highlight([top.key]);
   dots.setAttribute('d',D.roads.find(x=>x.key===top.key).d);dots.style.display='';
-  box.insertAdjacentHTML('beforeend',`<div class="rsfoot" dir="rtl">الأطول على خريطة جدة: ${esc(top.ar)} · ${top.km} كم<small>هذا الجزء المرسوم بس، والخط الحقيقي أطول بكثير · only the drawn part; the real road is much longer. الأرقام مجموع الخطوط المرسومة (قد يشمل الاتجاهين) وليست قياساً رسمياً · sum of drawn lines (may include both directions), not an official measure</small></div>`);
+  box.insertAdjacentHTML('beforeend',`<div class="rsfoot" dir="rtl">الأطول على خريطة جدة: ${esc(top.ar)} · ${top.km} كم<small>اتجاه واحد، والجزء المرسوم بس؛ الخط الحقيقي أطول بكثير · one direction, only the drawn part; the real road is much longer. قياس من خريطتنا، مو رسمي · measured on our map, not official</small></div>`);
   if(!await sleep(4200,id))return;
   highlight(roads.map(r=>r.key));dots.style.display='none';
   box.insertAdjacentHTML('beforeend',`<div class="rsq" dir="rtl">أي خط منهم تمرّ عليه كل يوم؟ اكتبه بالتعليقات</div>`);
