@@ -593,6 +593,63 @@ btn.onclick=e=>{e.stopPropagation();if(driving){stop(false);return}driving=true;
 svg.addEventListener('pointerdown',()=>{if(driving)stop(false)});
 })();
 
+/* ---------- Saudi tab: volcanic fields / harrats (27 Dec 2026) ---------- */
+(function(){
+const c=WD.find(x=>x.id==='saudi');if(!c)return;
+const sec=document.getElementById('v-saudi'),svg=sec.querySelector('svg'),card=sec.querySelector('.card'),pz=pzs.saudi,W=c.W;
+const P='https://en.wikipedia.org/wiki/',GV='https://volcano.si.edu/volcanolist_countries.cfm?country=Saudi+Arabia',SC='http://www.saudicaves.com/lava/introobl.htm',IN='https://www.intechopen.com/chapters/1237406';
+const S={gv:{t:'Smithsonian GVP list',u:GV},sc:{t:'saudicaves.com',u:SC},inx:{t:'IntechOpen table',u:IN},wk:{t:'Wikipedia: Khaybar',u:P+'Harrat_Khaybar'},wkb:{t:'Wikipedia: Kishb',u:P+'Harrat_Kishb'}};
+// en, ar, lat, lon, area km2 (picture), period (picture), aspect, rot, check, status(ok|diff|none), sources
+const H=[
+['Harrat al-Harrah','الحرّة',31.0,38.42,14500,'13–11 Ma / 1–0.5 Ma',1.5,-15,'Probably the field the other sources call Ash Shaam: 15,200 km² (IntechOpen table). The Smithsonian list gives its last eruption as about 2670 BCE, newer than the picture\'s 0.5 Ma.','diff',['inx','gv']],
+['Harrat ar-Raha','',28.0,36.27,3600,'9 Ma to present',1.4,35,'Same 3,600 km² and same period as Uwayrid in the picture. The Smithsonian list has ONE combined field, ar-Rahah–Uwayrid, and IntechOpen gives Uwayrid 7,150 km². My reading: the picture cut one field of about 7,200 km² into two halves.','diff',['gv','inx']],
+['Harrat Uwayrid','عويرض',27.31,37.54,3600,'9 Ma to present',3,35,'See ar-Raha: the same figure twice. The combined field is about 7,200 km² (IntechOpen: Uwayrid 7,150). The Smithsonian list notes a possible eruption near 640 CE.','diff',['gv','inx']],
+['Harrat az-Zabn','',26.04,37.66,700,'~23–10 Ma',1.3,0,'Not cross-checked.','none',[]],
+['Harrat ash-Shaqqah (Lunayyir)','لونير',25.24,37.54,1700,'1 Ma to present',1.6,20,'Matches: 1,750 km² (IntechOpen). The Smithsonian list gives its last eruption near 1000 CE.','ok',['inx','gv']],
+['Harrat al-Qaba\'','',24.64,37.62,null,'',1,0,'No area printed on the picture. Not cross-checked.','none',[]],
+['Harrat ash-Shajnah','',24.43,37.66,null,'',1,0,'No area printed on the picture. Not cross-checked.','none',[]],
+['Harrat Thinan (Ithnan)','',26.74,40.09,3700,'3 Ma to present',1,0,'Close: Ithnayn 3,988 km² (IntechOpen).','ok',['inx','gv']],
+['Harrat al-Kura','',25.64,38.8,3200,'10–5 Ma',1.3,0,'Differs: 2,512 km² (IntechOpen).','diff',['inx']],
+['Harrat Khaybar','خيبر',25.7,40.19,14600,'5 Ma to present',1.2,0,'Differs: 14,064 km² (IntechOpen) but 12,000 km² (Wikipedia). Last eruption about 650 CE (Wikipedia, Smithsonian).','diff',['inx','wk','gv']],
+['Harrat al-Hutaymah','',27.14,42.56,800,'1.8 Ma',1.2,0,'Close: 900 km² (IntechOpen), scattered over about 2,500 km².','ok',['inx']],
+['Harrat Hirmah','',24.68,40.54,550,'20 Ma',1,0,'Not cross-checked.','none',[]],
+['Harrat al-Qufayf','',24.6,40.25,650,'20 Ma',1,0,'Not cross-checked.','none',[]],
+['Harrat Rahat','رهط',23.28,40.09,20000,'10 Ma to 1256 CE',3.6,-8,'Matches: 20,000 km² (saudicaves.com), 19,830 km² (IntechOpen). Last eruption 1256 CE (Smithsonian).','ok',['sc','inx','gv']],
+['Harrat Kishb','كشب',22.9,41.17,6000,'2–0.02 Ma',1.6,0,'Matches closely: 5,892 km² (Wikipedia), 5,890 km² (saudicaves.com); IntechOpen says 6,700.','ok',['wkb','sc','inx']],
+['Harrat Hadan','',21.77,41.41,2300,'28–16 Ma',2.2,0,'Differs: 3,700 km² (IntechOpen).','diff',['inx']],
+['Harrat Nawasif','',21.11,42.17,10500,'5–1.1 Ma',1.2,0,'Differs: 11,900 km² (IntechOpen, "Al Buqum Nawasif").','diff',['inx']],
+['Harrat Dam (Idam)','',20.97,39.68,null,'~23–16 Ma',1,0,'No area printed on the picture. Not cross-checked.','none',[]],
+['Harrat Tufayl (Shamah)','',20.7,39.72,null,'~30–18 Ma',1,0,'No area printed on the picture. Not cross-checked.','none',[]],
+['Harrat as-Sawamilah','',20.19,40.29,null,'~23–5 Ma',1,0,'No area printed on the picture. Not cross-checked.','none',[]],
+['Harrat al-Birk','البرك',17.92,41.54,2300,'1.9–0.16 Ma',1.8,40,'Differs: 1,915 km² (IntechOpen).','diff',['inx','gv']],
+['Harrat as-Sarah','',17.98,42.94,700,'30–25 Ma',1.5,0,'Not cross-checked.','none',[]],
+['Abu Arish, al-Qimmah & Uqwah','',17.0,42.75,220,'2.5–0.1 Ma (Jazan)',1.5,0,'Not cross-checked.','none',[]]
+].map((a,i)=>{const x=45.45416305*a[3]-1545.4424249,y=-49.7752992*a[2]+1622.67569134,R=a[4]?Math.sqrt(a[4]/Math.PI)/2.236:3,ar=a[6];
+  return {id:'hr'+i,en:a[0],ar:a[1],lat:a[2],lon:a[3],area:a[4],per:a[5],x:x,y:y,rx:Math.max(2.5,R/Math.sqrt(ar)),ry:Math.max(2.5,R*Math.sqrt(ar)),rot:a[7],chk:a[8],st:a[9],src:a[10].map(k=>S[k])}});
+const ST={ok:['#5E8C3A','يطابق · matches other sources'],diff:['#C0392B','يختلف · differs, check'],none:['#9A8B78','ما تحققت · not checked']};
+const g=el('g',{},svg);svg.insertBefore(g,svg.querySelectorAll(':scope > g')[0]);
+const fmt=n=>n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const els=H.map(h=>{const e=el('ellipse',{cx:h.x,cy:h.y,rx:h.rx,ry:h.ry,transform:`rotate(${h.rot} ${h.x} ${h.y})`,fill:'#3B2A1D','fill-opacity':'.72',stroke:'#C2562A','stroke-width':1.2,'vector-effect':'non-scaling-stroke',style:'cursor:pointer'},g);
+  e.addEventListener('click',ev=>{ev.stopPropagation();show(h)});return e});
+function show(h){const c2=ST[h.st];
+  card.innerHTML=`<div class="k">🌋 حرّة بركانية · Volcanic field</div><h3>${esc(h.en)}</h3>${h.ar?`<div class="arn">${esc(h.ar)}</div>`:''}
+  <p><b>${h.area?fmt(h.area)+' km²':'المساحة غير مكتوبة · area not printed'}</b>${h.per?' · '+esc(h.per):''}</p>
+  <p style="font-size:13px">${esc(h.chk)}</p>
+  <p><span class="chip" style="border-color:${c2[0]};color:${c2[0]}">${c2[1]}</span><span class="chip">الموقع والشكل تقريبي · position and shape approximate</span></p>
+  <p style="font-size:13px;opacity:.85">الأرقام من خريطة «Volcanic Fields of Saudi Arabia» اللي أرسلها يزيد، ومصدرها غير مكتوب عليها. Ma = مليون سنة · million years ago.</p>
+  ${h.src.length?`<p style="font-size:13px">${h.src.map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)} ↗</a>`).join(' · ')}</p>`:''}
+  <p><a href="${gmaps(h.lat,h.lon)}" target="_blank" rel="noopener">Open in Google Maps ↗</a></p>`;
+  els.forEach(e=>e.setAttribute('fill-opacity','.72'));els[H.indexOf(h)].setAttribute('fill-opacity','.95');
+  pz.focus(h.x,h.y,Math.min(W/3,Math.max(W/8,h.ry*8)))}
+const aside=sec.querySelector('aside'),lp=document.createElement('div');lp.className='panel';
+lp.innerHTML=`<h2>🌋 الحرّات · Volcanic fields</h2><p style="font-size:13px;margin:0 0 6px">${H.length} حرّة · إجمالي المساحة على الصورة 89,700 km². مجموع أرقام الجداول الثانية أكبر (IntechOpen: 94,855 km²). <span dir="ltr">Picture total 89,700 km²; IntechOpen table sums to 94,855 km².</span></p><div class="list" style="max-height:420px"></div>`;
+aside.appendChild(lp);const lst=lp.querySelector('.list');
+[...H].sort((a,b)=>(b.area||0)-(a.area||0)).forEach(h=>{const b=document.createElement('button');b.className='item';
+  b.innerHTML=`<span class="dot" style="background:${ST[h.st][0]}"></span><span class="t">${esc(h.en)}<span class="s">${h.area?fmt(h.area)+' km²':'—'}${h.per?' · '+esc(h.per):''}</span></span>`;b.onclick=()=>show(h);lst.appendChild(b)});
+const btn=document.createElement('button');btn.className='btn';btn.textContent='🌋';btn.setAttribute('aria-label','الحرّات · Volcanic fields');btn.title='الحرّات · Volcanic fields';sec.querySelector('.ctrl').appendChild(btn);
+let on=true;btn.onclick=e=>{e.stopPropagation();on=!on;g.style.display=on?'':'none';btn.style.opacity=on?1:.5};
+})();
+
 /* ---------- country tabs: art in the bars above and below the map ---------- */
 (function(){
 WD.filter(c=>c.country).forEach(c=>{const box=document.querySelector('#v-'+c.id+' .mapbox');if(!box)return;box.classList.add('artbars');
