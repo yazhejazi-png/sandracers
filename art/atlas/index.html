@@ -137,7 +137,7 @@ h1 small{display:none}
 .rsrow{display:grid;grid-template-columns:92px 1fr 34px;align-items:center;gap:6px;font:600 12px var(--body);padding:2px 0}
 .rsn{text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rsb{display:flex;overflow:hidden;white-space:nowrap;transition:width 1.1s ease-out;height:14px}
 .mapbox .rsb svg{flex:none;width:22px;height:12px;margin-right:1px;cursor:default}.rsrow b{text-align:left}
-.omkdot circle{stroke:var(--paper);cursor:pointer}.omkdot text{font-family:var(--body);font-weight:600;paint-order:stroke;stroke:var(--paper);stroke-linejoin:round;pointer-events:none}
+.omkdot circle,.hiradot circle{stroke:var(--paper);cursor:pointer}.omkdot text,.hiradot text{font-family:var(--body);font-weight:600;paint-order:stroke;stroke:var(--paper);stroke-linejoin:round;pointer-events:none}
 .rsdots{animation:rsd 1.2s linear infinite}@keyframes rsd{to{stroke-dashoffset:-20}}
 .lt{position:absolute;left:10px;right:10px;bottom:10px;z-index:7;pointer-events:none;color:#FFF3E2;max-width:520px}.lt.off{display:none}
 .ltcard{background:rgba(59,42,29,.94);border:1px solid #F6C9A0;border-radius:12px;padding:10px 12px;margin-top:8px}
@@ -290,7 +290,7 @@ const spEls=D.spots.map(s=>{const g=el('g',{class:'sp',tabindex:0},gsp);
   const pin=el('path',{fill:spColor[s.kind]||'#D48741'},g);const t=el('text',{},g);t.textContent=s.name+(DRAMA.has(s.id)?' ★':'');
   g._pin=pin;g._t=t;g._s=s;g.addEventListener('click',()=>showSpot(s,g));return g});
 let k1=1;const keepSp=new Set(['buslot','circuit','durrat','usfan','makkah','taif','balad','mangrove']);
-function size1(k){k1=k;if(window.__distSize)window.__distSize(k);if(window.__lapSize)window.__lapSize(k);if(window.__omkSize)window.__omkSize(k);
+function size1(k){k1=k;if(window.__distSize)window.__distSize(k);if(window.__lapSize)window.__lapSize(k);if(window.__omkSize)window.__omkSize(k);if(window.__hiraSize)window.__hiraSize(k);
   gl1.setAttribute('font-size',(15*k).toFixed(2));gl1.setAttribute('stroke-width',(4*k).toFixed(2));
   gl2.setAttribute('font-size',(11*k).toFixed(2));gl2.setAttribute('stroke-width',(3*k).toFixed(2));
   gl2.style.display=k<0.6?'':'none';
@@ -431,6 +431,37 @@ function frame(ts){if(!on)return;const dt=ts-t0;t0=ts;tc+=dt/45000;if(tc>=1){pla
 btn.onclick=e=>{e.stopPropagation();if(on){stop(false);return}clearSel();highlight(['oldmk']);g.style.display='';size(k1);on=true;tc=0;last='';car.style.display='';btn.textContent='■';t0=performance.now();requestAnimationFrame(frame)};
 m1.addEventListener('pointerdown',()=>{if(on)stop(false)});
 window.__omkSize=size;
+})();
+/* ---------- drive Hira Street, Corniche to Haramain Road (2 Jan 2027) ---------- */
+(function(){
+const OM={"route":"M199.4,563.0L208.7,560.2L210.3,559.8L231.8,554.5L253.0,549.8L259.6,548.3L260.2,549.0L276.6,545.0L280.4,544.1L285.4,543.2L303.6,539.5L312.1,537.0","km":11.0,"stops":[{"ar":"الشاطئ","en":"Al Shati","lat":21.606,"lon":39.118,"x":205.4,"y":573.0,"t":0.02,"side":"R","fl":"S"},{"ar":"الزهراء","en":"Az Zahra","lat":21.5904,"lon":39.1346,"x":224.8,"y":578.7,"t":0.181,"side":"R","fl":""},{"ar":"النهضة","en":"An Nahdah","lat":21.6185,"lon":39.1284,"x":218.0,"y":545.4,"t":0.192,"side":"L","fl":""},{"ar":"سوق حراء الدولي","en":"Hira International Souq","lat":21.6148,"lon":39.1543,"x":246.5,"y":549.8,"t":0.421,"side":"L","fl":"M"},{"ar":"السلامة","en":"As Salamah","lat":21.594,"lon":39.1524,"x":244.4,"y":574.4,"t":0.357,"side":"R","fl":""},{"ar":"النعيم","en":"An Naim","lat":21.6277,"lon":39.1437,"x":234.8,"y":534.6,"t":0.351,"side":"L","fl":""},{"ar":"البوادي","en":"Al Bawadi","lat":21.598,"lon":39.1659,"x":259.2,"y":569.7,"t":0.542,"side":"R","fl":""},{"ar":"النزهة","en":"An Nuzhah","lat":21.6312,"lon":39.1814,"x":276.3,"y":530.4,"t":0.712,"side":"L","fl":"N"},{"ar":"الربوة","en":"Ar Rabwah","lat":21.6011,"lon":39.182,"x":276.9,"y":566.0,"t":0.647,"side":"R","fl":""},{"ar":"المروة","en":"Al Marwah","lat":21.6171,"lon":39.2025,"x":299.5,"y":547.1,"t":0.876,"side":"L","fl":"B"}]};
+const FL={S:'عند بداية الشارع على الكورنيش، الموقع تقريبي · at the Corniche start, position approximate',M:'معلم، مو حي · a landmark, not a district',N:'الموقع من اسم الشارع في OpenStreetMap، تقريبي · position from the street name in OpenStreetMap, approximate',B:'على الجهتين حسب الريل · on both sides, per the reel'};
+
+const TIP={ar:'عند طريق الملك عبدالعزيز: لف يمين، خذ اليوتيرن، ارجع وادخل حراء',en:'At King Abdulaziz Road: turn right, take the U-turn, come back and enter Hira'};
+const COL={R:'#D48741',L:'#4F8FB3'},INK={R:'#A65E22',L:'#2F6F94'};
+const g=el('g',{},m1);g.style.display='none';
+const dots=OM.stops.map(s=>{const e=el('g',{class:'hiradot'},g);el('circle',{cx:s.x,cy:s.y,fill:COL[s.side],'stroke-width':1.4},e);const t=el('text',{fill:INK[s.side]},e);t.textContent=s.ar;e._s=s;e.addEventListener('click',ev=>{ev.stopPropagation();show(s)});return e});
+const size=k=>dots.forEach(e=>{const s=e._s,r=e.firstChild,t=e.lastChild,right=s.side==='R';r.setAttribute('r',(5*k).toFixed(2));r.setAttribute('stroke-width',(1.4*k).toFixed(2));
+  t.setAttribute('x',s.x+(right?1:-1)*8*k);t.setAttribute('y',s.y+4*k);t.setAttribute('text-anchor',right?'start':'end');t.setAttribute('font-size',(13*k).toFixed(2));t.setAttribute('stroke-width',(3*k).toFixed(2))});
+const rp=el('path',{d:OM.route,fill:'none',stroke:'none'},m1),len=rp.getTotalLength();
+const car=el('g',{style:'display:none;pointer-events:none'},m1);el('rect',{x:-8,y:-4.5,width:16,height:9,rx:3,fill:'#C0392B',stroke:'#FFFAF2','stroke-width':1.6},car);el('rect',{x:1,y:-3,width:4,height:6,rx:1,fill:'#FFFAF2','fill-opacity':'.85'},car);
+const btn=document.createElement('button');btn.className='btn';btn.textContent='🚙';btn.setAttribute('aria-label','سوق شارع حراء · Drive Hira Street');btn.title='سوق شارع حراء · Drive Hira Street';document.querySelector('#mb1 .ctrl').appendChild(btn);
+const nm=a=>a.length?a.map(s=>esc(s.ar)).join(' · '):'<span style="opacity:.5">—</span>';
+const TOP='شارع حراء · Hira Street · الكورنيش ← طريق الحرمين';
+function show(s){const R=s.side==='R';clearSel();highlight(['hira']);card1.innerHTML=`<div class="k">${R?'على يمينك':'على يسارك'} · ${R?'on your right':'on your left'} · ${TOP}</div><h3>${esc(s.en)}</h3><div class="arn" dir="rtl">${esc(s.ar)}</div>
+  <p><span class="chip">الموقع من OpenStreetMap · position from OpenStreetMap</span>${s.fl&&FL[s.fl]?`<span class="chip">${FL[s.fl]}</span>`:''}</p><p><a href="${gmaps(s.lat,s.lon)}" target="_blank" rel="noopener">Open in Google Maps ↗</a></p>`;
+  pz1.focus(s.x,s.y,Math.min(D.W/4,D.W*k1))}
+let on=false,t0=0,tc=0,last='';
+function hud(t){const n=OM.stops.filter(s=>Math.abs(s.t-t)<0.09),key=n.map(s=>s.en).join('|')+(t<0.09?'T':'');if(key===last)return;last=key;
+  card1.innerHTML=`<div class="k">🚙 سوق الطريق · Drive · ${TOP}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px"><div dir="rtl"><b style="color:var(--accent)">يمينك · right</b><div class="arn" style="margin:2px 0 0">${nm(n.filter(s=>s.side==='R'))}</div></div><div dir="rtl"><b style="color:#4F8FB3">يسارك · left</b><div class="arn" style="margin:2px 0 0">${nm(n.filter(s=>s.side==='L'))}</div></div></div>${t<0.09?`<p style="font-size:13px;margin-top:8px"><b dir="rtl">${TIP.ar}</b><br>${TIP.en}<br><span class="chip">من الريل · from the reel. إشارة حراء في ذاكرتك قد تكون قديمة · your Hira light memory may be older</span></p>`:''}<p style="margin-top:8px"><span class="chip">حقيقي · real</span></p>`}
+function place(t){const p=rp.getPointAtLength(t*len),q=rp.getPointAtLength(Math.min(len,t*len+4));car.setAttribute('transform',`translate(${p.x},${p.y}) rotate(${Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI}) scale(${Math.max(.9,k1*1.5).toFixed(2)})`);return p}
+function stop(done){on=false;car.style.display='none';btn.textContent='🚙';
+  if(done){clearSel();highlight(null);pz1.zoom(0);card1.innerHTML=`<div class="k">${TOP}</div><h3>حوالي ${OM.km} كم على خريطتنا</h3><div class="arn" dir="rtl">حيّك على أي جهة؟ اكتبه بالتعليقات</div><p>Which side is your area on?</p><p style="font-size:13px">قياس من خريطتنا، مو رسمي · measured on our map, not official. ${OM.stops.length} محطة · stops: Al Shati to Al Marwah.</p>`}}
+function frame(ts){if(!on)return;const dt=ts-t0;t0=ts;tc+=dt/45000;if(tc>=1){place(1);stop(true);return}
+  const p=place(tc);pz1.focus(p.x,p.y,D.W*0.26);hud(tc);requestAnimationFrame(frame)}
+btn.onclick=e=>{e.stopPropagation();if(on){stop(false);return}clearSel();highlight(['hira']);g.style.display='';size(k1);on=true;tc=0;last='';car.style.display='';btn.textContent='■';t0=performance.now();requestAnimationFrame(frame)};
+m1.addEventListener('pointerdown',()=>{if(on)stop(false)});
+window.__hiraSize=size;
 })();
 /* ---------- lights tour: King's Road, south to north (26 Dec 2026, preview) ---------- */
 (function(){
