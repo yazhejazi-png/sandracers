@@ -138,6 +138,9 @@ h1 small{display:none}
 .rsn{text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rsb{display:flex;overflow:hidden;white-space:nowrap;transition:width 1.1s ease-out;height:14px}
 .mapbox .rsb svg{flex:none;width:22px;height:12px;margin-right:1px;cursor:default}.rsrow b{text-align:left}
 .omkdot circle,.hiradot circle{stroke:var(--paper);cursor:pointer}.omkdot text,.hiradot text{font-family:var(--body);font-weight:600;paint-order:stroke;stroke:var(--paper);stroke-linejoin:round;pointer-events:none}
+.lapmenu{position:absolute;top:10px;right:58px;z-index:9;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 8px 24px rgba(59,42,29,.3);min-width:220px}
+.lapmenu.off{display:none}.lapmenu button{display:flex;gap:8px;align-items:center;width:100%;text-align:right;background:none;border:0;border-radius:8px;padding:9px 10px;font:600 14px var(--body);color:var(--ink);cursor:pointer}
+.lapmenu button:hover,.lapmenu button:focus-visible{background:color-mix(in srgb,var(--accent) 14%,transparent)}.lapmenu small{display:block;font:500 11px var(--body);opacity:.7}
 .rsdots{animation:rsd 1.2s linear infinite}@keyframes rsd{to{stroke-dashoffset:-20}}
 .lt{position:absolute;left:10px;right:10px;bottom:10px;z-index:7;pointer-events:none;color:#FFF3E2;max-width:520px}.lt.off{display:none}
 .ltcard{background:rgba(59,42,29,.94);border:1px solid #F6C9A0;border-radius:12px;padding:10px 12px;margin-top:8px}
@@ -758,6 +761,23 @@ document.querySelectorAll('.view').forEach(sec=>{
   box.addEventListener('pointerdown',()=>aside.classList.remove('open'));
   aside.addEventListener('click',e=>{if(e.target.closest('.item'))aside.classList.remove('open')});
 });
+})();
+
+/* ---------- one menu for the laps, drives and tours on the Jeddah map (2 Jan 2027) ---------- */
+(function(){
+const box=document.getElementById('mb1'),ctrl=box.querySelector('.ctrl');
+const items=['🚗','🛣','🚕','🚙','🚦'].map(t=>[...ctrl.querySelectorAll('button')].find(b=>b.textContent===t)).filter(Boolean);
+const info={'🚗':['طريق المدينة','Madinah Road drive'],'🛣':['قصة الخطوط الكبيرة','Highways story'],'🚕':['طريق مكة القديم','Old Makkah Road drive'],'🚙':['شارع حراء','Hira Street drive'],'🚦':['إشارات طريق الملك','King\'s Road lights tour']};
+const em=items.map(b=>b.textContent);
+items.forEach(b=>b.style.display='none');
+const menu=document.createElement('div');menu.className='lapmenu off';menu.setAttribute('role','menu');box.appendChild(menu);
+const mb=document.createElement('button');mb.className='btn';mb.textContent='🏁';mb.setAttribute('aria-label','اللفّات والسواقات · Laps and drives');mb.title='اللفّات والسواقات · Laps and drives';ctrl.insertBefore(mb,ctrl.querySelector('.lbtn')||null);
+items.forEach((b,i)=>{const o=document.createElement('button');o.setAttribute('role','menuitem');const n=info[em[i]];o.dir='rtl';o.innerHTML=`<span style="font-size:20px">${em[i]}</span><span>${n[0]}<small dir="ltr">${n[1]}</small></span>`;
+  o.onclick=e=>{e.stopPropagation();menu.classList.add('off');b.click()};menu.appendChild(o)});
+const running=()=>items.find(b=>b.textContent==='■');
+mb.onclick=e=>{e.stopPropagation();const r=running();if(r){r.click();return}menu.classList.toggle('off')};
+setInterval(()=>{mb.textContent=running()?'■':'🏁'},300);
+box.addEventListener('pointerdown',e=>{if(!menu.contains(e.target)&&e.target!==mb)menu.classList.add('off')});
 })();
 
 if(location.hash.length>1)tab(location.hash.slice(1));
